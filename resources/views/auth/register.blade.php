@@ -1,105 +1,63 @@
-@extends('auth.app')
-
-@section('content')
-    <main class="register-box">
-        <h1 class="register-logo">
-            <a href="#"><b>Admin</b>LTE</a>
-        </h1>
-        <!-- /.register-logo -->
-        <div class="card">
-            <div class="card-body register-card-body">
-                <p class="register-box-msg">Register a new membership</p>
-
-                <form method="POST" action="{{ route('register') }}">
-                    @csrf
-                    <label class="visually-hidden" for="registerName">Full Name</label>
-                    <div class="input-group mb-3">
-                        <input id="registerName" type="text" class="form-control @error('name') is-invalid @enderror"
-                            name="name" value="{{ old('name') }}" required autocomplete="name" autofocus
-                            placeholder="Full Name" />
-                        <div class="input-group-text">
-                            <span class="bi bi-person"></span>
-                        </div>
-                    </div>
-                    @error('name')
-                        <span class="invalid-feedback" role="alert">
-                            <strong>{{ $message }}</strong>
-                        </span>
-                    @enderror
-                    <label class="visually-hidden" for="registerEmail">Email</label>
-                    <div class="input-group mb-3">
-                        <input id="registerEmail" type="email" class="form-control @error('email') is-invalid @enderror"
-                            name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="Email" />
-                        <div class="input-group-text">
-                            <span class="bi bi-envelope"></span>
-                        </div>
-                    </div>
-                    @error('email')
-                        <span class="invalid-feedback" role="alert">
-                            <strong>{{ $message }}</strong>
-                        </span>
-                    @enderror
-                    <label class="visually-hidden" for="password">Password</label>
-                    <div class="input-group mb-3">
-                        <input id="password" type="password" class="form-control @error('password') is-invalid @enderror"
-                            name="password" required autocomplete="new-password" placeholder="Password" />
-                        <div class="input-group-text">
-                            <span class="bi bi-lock-fill"></span>
-                        </div>
-                        @error('password')
-                            <span class="invalid-feedback" role="alert">
-                                <strong>{{ $message }}</strong>
-                            </span>
-                        @enderror
-                    </div>
-
-                    <label class="visually-hidden" for="password-confirm">Confirm Password</label>
-                    <div class="input-group mb-3">
-                        <input id="password-confirm" type="password"
-                            class="form-control @error('password_confirmation') is-invalid @enderror"
-                            name="password_confirmation" required autocomplete="new-password"
-                            placeholder="Confirm password" />
-                        <div class="input-group-text">
-                            <span class="bi bi-lock-fill"></span>
-                        </div>
-                    </div>
-                    <!--begin::Row-->
-                    <div class="row">
-                        <div class="col-8">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" />
-                                <label class="form-check-label" for="flexCheckDefault">
-                                    I agree to the <a href="#">terms</a>
-                                </label>
-                            </div>
-                        </div>
-                        <!-- /.col -->
-                        <div class="col-4">
-                            <div class="d-grid gap-2">
-                                <button type="submit" class="btn btn-primary">Register</button>
-                            </div>
-                        </div>
-                        <!-- /.col -->
-                    </div>
-                    <!--end::Row-->
-                </form>
-
-                <div class="social-auth-links text-center mb-3 d-grid gap-2">
-                    <p>- OR -</p>
-                    <a href="#" class="btn btn-primary">
-                        <i class="bi bi-facebook me-2"></i> Sign up using Facebook
-                    </a>
-                    <a href="#" class="btn btn-danger">
-                        <i class="bi bi-google me-2"></i> Sign up using Google
-                    </a>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - StockHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f1f4f9; }
+        .login-card { border: none; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,.1); overflow: hidden; }
+        .login-header { background: #212529; color: white; padding: 24px; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card login-card">
+                <div class="login-header">
+                    <h3 class="fw-bold mb-0">📦 StockHub</h3>
+                    <small>Create your account</small>
                 </div>
-                <!-- /.social-auth-links -->
+                <div class="card-body p-4">
+                    <h5 class="text-center mb-3">Register</h5>
 
-                <p class="mb-0">
-                    <a href="{{ route('login') }}" class="text-center"> I already have a membership </a>
-                </p>
+                    @if($errors->any())
+                        <div class="alert alert-danger">
+                            @foreach($errors->all() as $e)
+                                <div>{{ $e }}</div>
+                            @endforeach
+                        </div>
+                    @endif
+
+                    <form method="POST" action="{{ route('register') }}">
+                        @csrf
+                        <div class="mb-3">
+                            <label>Full Name</label>
+                            <input type="text" name="name" value="{{ old('name') }}" class="form-control" placeholder="Juan Dela Cruz" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Email</label>
+                            <input type="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Password</label>
+                            <input type="password" name="password" class="form-control" placeholder="Min. 8 characters" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Confirm Password</label>
+                            <input type="password" name="password_confirmation" class="form-control" placeholder="Repeat password" required>
+                        </div>
+                        <button class="btn btn-dark w-100 py-2">Register</button>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <small class="text-muted">Already have an account?</small><br>
+                        <a href="{{ route('login') }}" class="btn btn-outline-secondary w-100 mt-2">Back to Login</a>
+                    </div>
+                </div>
             </div>
-            <!-- /.register-card-body -->
         </div>
-    </main>
-@endsection
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+
+<?php $__env->startSection('content'); ?>
+<div class="container"><a href="<?php echo e(route('students.index')); ?>" class="btn btn-sm btn-secondary mb-3">← Back</a><div class="card"><div class="card-body"><h3><?php echo e($student->name); ?></h3><table class="table"><tr><th>Email</th><td><?php echo e($student->email); ?></td></tr><tr><th>Course</th><td><?php echo e($student->course); ?></td></tr><tr><th>Year Level</th><td><?php echo e($student->year_level); ?></td></tr><tr><th>Created</th><td><?php echo e($student->created_at->format('M d, Y')); ?></td></tr></table><a href="<?php echo e(route('students.edit', $student->id)); ?>" class="btn btn-warning">Edit</a></div></div></div>
+<?php $__env->stopSection(); ?>
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\cc106_project_template\resources\views/students/show.blade.php ENDPATH**/ ?>

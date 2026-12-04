@@ -1,0 +1,15 @@
+<?php
+namespace App\Policies;
+use App\Models\Student;
+use App\Models\User;
+class StudentPolicy
+{
+    public function update(User $user, Student $student): bool
+    {
+        return !$student->user_id || $student->user_id === $user->id;
+    }
+    public function delete(User $user, Student $student): bool
+    {
+        return !$student->user_id || $student->user_id === $user->id;
+    }
+}

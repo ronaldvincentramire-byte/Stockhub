@@ -1,0 +1,2 @@
+@props(['placeholder'=>'Search...','search'=>null,'route'=>'#'])
+<form method="GET" action="{{ $route }}" class="mb-3 d-flex gap-2"><input type="text" name="search" value="{{ $search }}" class="form-control" placeholder="{{ $placeholder }}"><button class="btn btn-dark">Search</button>@if($search)<a href="{{ $route }}" class="btn btn-secondary">Clear</a>@endif</form>

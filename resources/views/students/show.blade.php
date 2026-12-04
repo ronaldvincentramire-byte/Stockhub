@@ -1,0 +1,4 @@
+@extends('layouts.app')
+@section('content')
+<div class="container"><a href="{{ route('students.index') }}" class="btn btn-sm btn-secondary mb-3">← Back</a><div class="card"><div class="card-body"><h3>{{ $student->name }}</h3><table class="table"><tr><th>Email</th><td>{{ $student->email }}</td></tr><tr><th>Course</th><td>{{ $student->course }}</td></tr><tr><th>Year Level</th><td>{{ $student->year_level }}</td></tr><tr><th>Created</th><td>{{ $student->created_at->format('M d, Y') }}</td></tr></table><a href="{{ route('students.edit', $student->id) }}" class="btn btn-warning">Edit</a></div></div></div>
+@endsection

@@ -1,0 +1,4 @@
+@extends('layouts.app')
+@section('content')
+<div class="container"><a href="{{ route('categories.index') }}" class="btn btn-sm btn-secondary mb-3">← Back</a><div class="card"><div class="card-body"><h3>{{ $category->name }}</h3><p class="text-muted">{{ $category->description ?? 'No description' }}</p><p><strong>Created:</strong> {{ $category->created_at->format('M d, Y') }}</p><hr><h5>Products in this category ({{ $category->products->count() }})</h5>@forelse($category->products as $p)<div class="border-bottom py-2 d-flex justify-content-between"><span>{{ $p->name }} - {{ $p->sku }}</span><span>₱{{ number_format($p->price,2) }} • {{ $p->quantity }} pcs</span></div>@empty<p>No products yet.</p>@endforelse<div class="mt-3"><a href="{{ route('categories.edit', $category->id) }}" class="btn btn-warning">Edit</a></div></div></div></div>
+@endsection

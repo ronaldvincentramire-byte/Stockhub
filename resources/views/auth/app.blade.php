@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,178 +9,83 @@
 
     <title>{{ config('app.name', 'Laravel') }}</title>
 
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <!-- Fonts -->
+    <link rel="dns-prefetch" href="//fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
 
-    <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
-    <script>
-        (() => {
-            'use strict';
-            const root = document.documentElement;
+    <!-- AdminLTE CSS - wag mo burahin, pang-design ng login -->
+    <link rel="stylesheet" href="{{ asset('css/adminlte.css') }}">
 
-            // Applications with their own theming opt out of AdminLTE's color mode
-            // entirely, here as well as in the bundle.
-            if (root.getAttribute('data-lte-color-mode') === 'off') {
-                return;
-            }
+    <!-- Bootstrap 5 - ITO YUNG PAMALIT SA VITE, KAYA WALA NANG ERROR -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
 
-            const STORAGE_KEY = 'lte-theme';
-            let stored = null;
-            try {
-                stored = localStorage.getItem(STORAGE_KEY);
-            } catch {
-                // localStorage may be unavailable (private mode, sandboxed iframe).
-            }
-            // Mirror the precedence in color-mode.ts: the visitor's stored choice
-            // wins, then a theme this page declared itself, then the OS preference.
-            const authored = root.getAttribute('data-bs-theme');
-            let resolved = 'light';
-            if (stored === 'dark' || stored === 'light') {
-                resolved = stored;
-            } else if (authored === 'dark' || authored === 'light') {
-                resolved = authored;
-            } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
-                resolved = 'dark';
-            }
-            root.setAttribute('data-bs-theme', resolved);
-            root.style.colorScheme = resolved;
-            // Flag values computed here, so the bundle does not mistake them for a
-            // theme the page declared and stop following the OS preference.
-            if (resolved !== authored) {
-                root.setAttribute('data-lte-theme-resolved', '');
-            }
-        })();
-    </script>
-    <!--end::Theme Init-->
-
-    <!--begin::Accessibility Meta Tags-->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
-    <!--end::Accessibility Meta Tags-->
-
-    <!--begin::Accessibility Features-->
-    <!-- Skip links will be dynamically added by accessibility.js -->
-    <meta name="supported-color-schemes" content="light dark" />
-    <link rel="preload" href="{{ asset('css/adminlte.css') }}" as="style" />
-    <!--end::Accessibility Features-->
-
-    <!--begin::Fonts-->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css"
-        integrity="sha256-tXJfXfp6Ewt1ilPzLDtQnJV4hclT9XuaZUKyUvmyr+Q=" crossorigin="anonymous" media="print"
-        onload="this.media = 'all'" />
-    <!--end::Fonts-->
-
-    <!--begin::Third Party Plugin(OverlayScrollbars)-->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/styles/overlayscrollbars.min.css"
-        crossorigin="anonymous" />
-    <!--end::Third Party Plugin(OverlayScrollbars)-->
-
-    <!--begin::Third Party Plugin(Bootstrap Icons)-->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
-        crossorigin="anonymous" />
-    <!--end::Third Party Plugin(Bootstrap Icons)-->
-
-    <!--begin::Required Plugin(AdminLTE)-->
-    <link rel="stylesheet" href="{{ asset('css/adminlte.css') }}" />
-    <!--end::Required Plugin(AdminLTE)-->
-    <!-- Scripts -->
-
-    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    {{-- @vite(['resources/sass/app.scss', 'resources/js/app.js']) --}}
+    <!-- YAN, NAKA-COMMENT NA YUNG VITE, HINDI NA SYA MAGHAHANAP NG manifest.json -->
 </head>
-
 <body class="login-page bg-body-secondary">
-    @yield('content')
+    <div id="app">
+        <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
+            <div class="container">
+                <a class="navbar-brand" href="{{ url('/') }}">
+                    {{ config('app.name', 'Laravel') }}
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-    <!--begin::Script-->
-    <!--begin::Third Party Plugin(OverlayScrollbars)-->
-    <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js"
-        crossorigin="anonymous"></script>
-    <!--end::Third Party Plugin(OverlayScrollbars)--><!--begin::Required Plugin(popperjs for Bootstrap 5)-->
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" crossorigin="anonymous">
-    </script>
-    <!--end::Required Plugin(popperjs for Bootstrap 5)--><!--begin::Required Plugin(Bootstrap 5)-->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
-    <!--end::Required Plugin(Bootstrap 5)--><!--begin::Required Plugin(AdminLTE)-->
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <!-- Left Side Of Navbar -->
+                    <ul class="navbar-nav me-auto">
+
+                    </ul>
+
+                    <!-- Right Side Of Navbar -->
+                    <ul class="navbar-nav ms-auto">
+                        <!-- Authentication Links -->
+                        @guest
+                            @if (Route::has('login'))
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('login') }}">{{ __('Login') }}</a>
+                                </li>
+                            @endif
+
+                            @if (Route::has('register'))
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('register') }}">{{ __('Register') }}</a>
+                                </li>
+                            @endif
+                        @else
+                            <li class="nav-item dropdown">
+                                <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                                    {{ Auth::user()->name }}
+                                </a>
+
+                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                    <a class="dropdown-item" href="{{ route('logout') }}"
+                                       onclick="event.preventDefault();
+                                                     document.getElementById('logout-form').submit();">
+                                        {{ __('Logout') }}
+                                    </a>
+
+                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                        @csrf
+                                    </form>
+                                </div>
+                            </li>
+                        @endguest
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main class="py-4">
+            @yield('content')
+        </main>
+    </div>
+
+    <!-- Bootstrap JS - para gumana yung dropdown at toggle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/adminlte.js') }}"></script>
-    <!--end::Required Plugin(AdminLTE)-->
-    <!--begin::OverlayScrollbars Configure-->
-    <script>
-        const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
-        const Default = {
-            scrollbarTheme: 'os-theme-light',
-            scrollbarAutoHide: 'leave',
-            scrollbarClickScroll: true,
-        };
-        document.addEventListener('DOMContentLoaded', function() {
-            const sidebarWrapper = document.querySelector(SELECTOR_SIDEBAR_WRAPPER);
-
-            // Disable OverlayScrollbars on mobile devices to prevent touch interference
-            const isMobile = window.innerWidth <= 992;
-
-            if (
-                sidebarWrapper &&
-                OverlayScrollbarsGlobal?.OverlayScrollbars !== undefined &&
-                !isMobile
-            ) {
-                OverlayScrollbarsGlobal.OverlayScrollbars(sidebarWrapper, {
-                    scrollbars: {
-                        theme: Default.scrollbarTheme,
-                        autoHide: Default.scrollbarAutoHide,
-                        clickScroll: Default.scrollbarClickScroll,
-                    },
-                });
-            }
-        });
-    </script>
-    <!--end::OverlayScrollbars Configure-->
-    <!--begin::Charts follow the colour mode-->
-    <script>
-        // ApexCharts draws light-theme tooltips and axis text unless told otherwise,
-        // which is unreadable in dark mode (#6105). Give it the page's colour mode as
-        // a global default before any chart is created — this runs before the chart
-        // pages' own scripts — and keep every chart that has a `chart.id` in step
-        // when the mode changes (ColorMode, the OS in auto mode, or your own code).
-        (() => {
-            'use strict';
-            const mode = () =>
-                document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light';
-            // `Apex` is ApexCharts' global-options object; it must exist before the library loads.
-            // theme.mode also sets a dark chart background — keep the card's instead.
-            // eslint-disable-next-line unicorn/no-global-object-property-assignment
-            globalThis.Apex ||= {};
-            const apex = globalThis.Apex;
-            apex.theme = {
-                mode: mode()
-            };
-            apex.chart = Object.assign(apex.chart || {}, {
-                background: 'transparent'
-            });
-            new MutationObserver(() => {
-                const next = mode();
-                apex.theme = {
-                    mode: next
-                };
-                const instances = apex._chartInstances || [];
-                for (const {
-                        chart
-                    }
-                    of instances) {
-                    chart.updateOptions({
-                        theme: {
-                            mode: next
-                        }
-                    }, false, false);
-                }
-            }).observe(document.documentElement, {
-                attributes: true,
-                attributeFilter: ['data-bs-theme'],
-            });
-        })();
-    </script>
-    <!--end::Charts follow the colour mode-->
-
-    <!--end::Script-->
 </body>
-
 </html>
